@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Top End AI Solutions - Divine Intelligence for Darwin Businesses</title>
+    
+    <!-- Google Fonts for a clean, modern look -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+    <!-- All CSS is embedded here inside the <style> tag -->
+    <style>
+        /* CSS Reset and Global Styles */
+        :root {
+            --bg-start-color: #141852; /* Deep Space Blue */
+            --bg-end-color: #483D8B;   /* Dark Slate Blue/Purple */
+            --primary-color: #6A359C;    /* Vibrant Purple */
+            --secondary-color: #FFD700; /* Gold */
+            --glass-bg: rgba(255, 255, 255, 0.08);
+            --glass-border: rgba(255, 255, 255, 0.2);
+            --text-color: #F0F8FF;     /* Alice Blue (Off-white) */
+            --text-dark: #333333;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, var(--bg-start-color), var(--bg-end-color));
+            color: var(--text-color);
+            line-height: 1.8;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        /* Header / Hero Section */
+        .hero {
+            background-color: transparent; /* Background is now the body gradient */
+            color: #ffffff;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* NEW: Siri-like wave canvas styling */
+        #siri-wave-canvas {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 50%;
+            z-index: 1; /* Waves are in front of the cross */
+            opacity: 0.7;
+        }
+        
+        /* NEW: Jesus Cross Logo styling */
+        #hero-cross {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 60%;
+            max-width: 400px;
+            height: auto;
+            z-index: 0; /* Behind waves and text */
+            color: var(--secondary-color);
+            opacity: 0.15;
+            filter: drop-shadow(0 0 20px var(--secondary-color));
+        }
+
+        .hero-content {
+            max-width: 800px;
+            position: relative;
+            z-index: 2; /* Content on top of everything */
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            text-shadow: 0 0 15px rgba(0,0,0,0.5);
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            font-weight: 300;
+            margin-bottom: 2rem;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background-color: var(--secondary-color);
+            color: var(--text-dark); /* Dark text on gold button */
+            padding: 1rem 2.5rem;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 0 20px rgba(255, 215, 0, 0.4);
+        }
+
+        .cta-button:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 0 30px rgba(255, 215, 0, 0.7);
+        }
+
+        /* Section Styling */
+        section {
+            padding: 5rem 0;
+            position: relative;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            font-weight: 600;
+            margin-bottom: 3rem;
+            color: var(--secondary-color); /* Gold titles */
+            text-shadow: 0 0 10px rgba(255, 215, 0, 0.3);
+        }
+
+        /* NEW: Glassy Texture effect */
+        .glass-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-radius: 15px;
+            border: 1px solid var(--glass-border);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+        }
+
+        /* About Us Section */
+        .about-content {
+            display: flex;
+            align-items: center;
+            gap: 3rem;
+            padding: 3rem;
+        }
+        
+        .about-text {
+            flex: 1;
+        }
+        
+        .about-gif {
+            flex: 1;
+            max-width: 400px;
+            border-radius: 10px;
+            border: 1px solid var(--glass-border);
+        }
+
+        /* Services Section */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .service-card {
+            padding: 2.5rem;
+            text-align: center;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+            border-color: rgba(255, 215, 0, 0.5);
+        }
+
+        .service-card img {
+            height: 80px;
+            margin-bottom: 1.5rem;
+        }
+
+        .service-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: var(--secondary-color);
+        }
+
+        /* Contact Section */
+        .contact-form {
+            max-width: 700px;
+            margin: 0 auto;
+            padding: 3rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 1rem;
+            border-radius: 5px;
+            border: 1px solid var(--glass-border);
+            background-color: var(--glass-bg);
+            font-family: 'Poppins', sans-serif;
+            font-size: 1rem;
+            color: var(--text-color);
+        }
+        
+        .form-group input::placeholder,
+        .form-group textarea::placeholder {
+            color: rgba(240, 248, 255, 0.7);
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--secondary-color);
+        }
+
+        .submit-button {
+            width: 100%;
+            padding: 1rem;
+            border: none;
+            background-color: var(--primary-color);
+            color: #ffffff;
+            font-size: 1.1rem;
+            font-weight: 600;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .submit-button:hover {
+            background-color: var(--secondary-color);
+            color: var(--text-dark);
+            box-shadow: 0 0 20px rgba(255, 215, 0, 0.5);
+        }
+        
+        #form-status {
+            text-align: center;
+            margin-top: 1.5rem;
+            font-weight: 600;
+            height: 20px;
+            color: var(--secondary-color);
+        }
+
+        /* Sound Button */
+        .sound-toggle {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 50px;
+            height: 50px;
+            background-color: var(--secondary-color);
+            border: none;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+            z-index: 1000;
+            transition: transform 0.2s ease;
+        }
+        
+        .sound-toggle:hover {
+            transform: scale(1.1);
+        }
+        
+        .sound-toggle svg {
+            width: 24px;
+            height: 24px;
+            fill: var(--text-dark);
+        }
+        
+        /* Footer Styling */
+        footer {
+            background-color: rgba(0,0,0,0.2);
+            color: #bdc3c7;
+            text-align: center;
+            padding: 2.5rem 0;
+            margin-top: 3rem;
+        }
+        
+        .partnership-logo {
+            font-size: 1rem;
+            font-weight: 600;
+            color: #ffffff;
+            letter-spacing: 1px;
+            margin-top: 1rem;
+        }
+
+        .partnership-logo .cross {
+            color: var(--secondary-color);
+            font-weight: 700;
+            margin: 0 0.5rem;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            .about-content {
+                flex-direction: column;
+                padding: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Main Hero Section -->
+    <header class="hero">
+        <!-- NEW: Embedded SVG Jesus Cross Logo -->
+        <svg id="hero-cross" viewBox="0 0 100 125" xmlns="http://www.w3.org/2000/svg" fill="currentColor">
+            <path d="M42.5,0h15v42.5h42.5v15h-42.5v67.5h-15v-67.5h-42.5v-15h42.5v-42.5z"/>
+        </svg>
+
+        <!-- Siri-like wave canvas -->
+        <canvas id="siri-wave-canvas"></canvas>
+        
+        <div class="hero-content">
+            <h1>Top End AI Solutions</h1>
+            <p>Bringing smart, practical AI to Darwin businesses. Let's automate tasks, uncover insights, and grow your local advantage.</p>
+            <a href="#contact" class="cta-button">Start the Conversation</a>
+        </div>
+    </header>
+
+    <main>
+        <!-- About Us Section -->
+        <section id="about">
+            <div class="container">
+                <div class="about-content glass-card">
+                    <div class="about-text">
+                        <h2 class="section-title" style="text-align:left; margin-bottom:1.5rem;">We're Your Local AI Partner</h2>
+                        <p>
+                            Based right here in Darwin, Top End AI Solutions understands the unique challenges and opportunities for businesses in the Territory. We're not about complicated tech jargon; we're about delivering real-world results. 
+                        </p>
+                        <br>
+                        <p>
+                            Our purpose is to make powerful artificial intelligence accessible and affordable, helping established local businesses streamline operations, understand customers better, and make smarter decisions.
+                        </p>
+                    </div>
+                    <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExM2FwaGgzZGZqdjQzeXJ6eXplZ3pva2xkdXEwb2pkeWozYmJ6d3NzYiZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/L8K2MIfC51p2a3s2iG/giphy.gif" alt="Animated AI brain graphic" class="about-gif lazyload">
+                </div>
+            </div>
+        </section>
+
+        <!-- Services Section -->
+        <section id="services">
+            <div class="container">
+                <h2 class="section-title">How We Can Help</h2>
+                <div class="services-grid">
+                    <!-- Service 1 with glass effect -->
+                    <div class="service-card glass-card">
+                        <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExZnRtdXB0d2xmM211MzA5cWJxd3Q4NHVqNWkzeXZ5Zmltd2x2ZmRzbiZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/5kVLc1c5fQrh2T2sUS/giphy.gif" alt="Customer service animation" class="lazyload">
+                        <h3>Automated Customer Service</h3>
+                        <p>Implement smart chatbots on your website or social media to answer common questions 24/7, freeing up your staff and delighting your customers.</p>
+                    </div>
+                    <!-- Service 2 with glass effect -->
+                    <div class="service-card glass-card">
+                        <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExZW1qN3B2bjZtYXd5bDRlbnZ0eGNja3J0OXQ3cjJtM3c0eXl0OTJ0ayZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/IzcrwmTUtGa2S1yRAs/giphy.gif" alt="Data analytics animation" class="lazyload">
+                        <h3>Business Data Insights</h3>
+                        <p>Unlock the stories hidden in your sales, marketing, and operational data. We help you spot trends and opportunities you might be missing.</p>
+                    </div>
+                    <!-- Service 3 with glass effect -->
+                    <div class="service-card glass-card">
+                        <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExaDBhaHhtcHFxNGN5enQxZmdyaTR5ZzZ6ZGJtbGZjb2I2ZHlpcTBpOSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/99d3oHxnWj4m1B5rUn/giphy.gif" alt="Workflow automation animation" class="lazyload">
+                        <h3>Streamlined Operations</h3>
+                        <p>Automate repetitive, time-consuming tasks like data entry or report generation, so your team can focus on more valuable work.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact">
+            <div class="container">
+                <h2 class="section-title">Let's Discuss Your Business</h2>
+                <form id="contact-form" class="contact-form glass-card">
+                    <div class="form-group">
+                        <input type="text" id="name" name="name" placeholder="Your Full Name" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="email" id="email" name="email" placeholder="Your Email Address" required>
+                    </div>
+                    <div class="form-group">
+                        <textarea id="message" name="message" rows="6" placeholder="Tell us a bit about your business..." required></textarea>
+                    </div>
+                    <button type="submit" class="submit-button">Send Message</button>
+                    <p id="form-status"></p>
+                </form>
+            </div>
+        </section>
+    </main>
+    
+    <!-- Footer Section -->
+    <footer>
+        <div class="container footer-content">
+            <p>&copy; 2025 Top End AI Solutions. All Rights Reserved.</p>
+            <div class="partnership-logo">
+                <span>Made for the NT</span>
+                <span class="cross">x</span>
+                <span>Powered by Google AI</span>
+            </div>
+        </div>
+    </footer>
+    
+    <!-- Interactive Sound Button -->
+    <button id="sound-toggle" class="sound-toggle" aria-label="Toggle Sound">
+      <svg id="icon-muted" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M16.5 12c0-1.77-1.02-3.29-2.5-4.03v2.21l2.45 2.45c.03-.2.05-.41.05-.63zm2.5 0c0 .94-.2 1.82-.54 2.64l1.51 1.51C20.63 14.91 21 13.5 21 12c0-4.28-2.99-7.86-7-8.77v2.06c2.89.86 5 3.54 5 6.71zM4.27 3L3 4.27 7.73 9H3v6h4l5 5v-6.73l4.25 4.25c-.67.52-1.42.93-2.25 1.18v2.06c1.38-.31 2.63-.95 3.69-1.81L19.73 21 21 19.73l-9-9L4.27 3zM12 4L9.91 6.09 12 8.18V4z"/></svg>
+      <svg id="icon-unmuted" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" style="display:none;"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg>
+    </button>
+    
+    <!-- NEW: Embedded audio file for the 'zoom' sound -->
+    <audio id="interaction-sound" src="data:audio/wav;base64,UklGRigBAABXQVZFZm10IBAAAAABAAEARKwAAIhYAQACABAAZGF0YQQBAADp/2//b/9p/2n/bP9u/3H/c/9y/3P/dP92/3f/eP97/3v/ff9//3//gP+E/4T/hv+H/4j/if+L/4z/jv+Q/5L/lP+X/5j/nP+f/6L/pP+p/6v/rv+x/7T/uf+7/7z/vv/A/8L/w//F/8f/yf/L/8z/zf/P/9H/0v/U/9b/1//Y/9n/2v/c/97/3v/f/+D/4f/j/+T/5f/n/+j/6f/r/+z/7f/u/+7/7//w//H/8v/0//X/9v/3//j/+f/6//v//P/9//8AAMz/oP6d/IfzO/nB4XjDswq19r3Vpf+u36n/svWp/5H1uP6U6r37hvqZ9KD2rPaO9J/3pvub/JX8mfmd/Pv9PQCpAI0AxACSAI4AtQDXANMA2wDdANYA3QDXANkA2QDYANQA0gDRANEA0QDOAMsAyQDIAMYAwgC+ALsAuwC6ALgAtwC3ALUAtgC1ALQAsgCwAK0ArQCqAKgApQCjAKEAhwCHAIUAhQCB/4H/gP+A/4D/fv98/3r/dv91/3L/b/9r/2f/Zf9j/2L/Yf9e/1v/Vv9V/1P/Sf9I/0X/Qv9A/z3/O/85/zP/Mf8u/yn/KQ=="></audio>
+
+    <!-- All JavaScript is embedded here inside the <script> tag -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+
+            // --- Siri-Like Wave Animation Logic ---
+            const canvas = document.getElementById('siri-wave-canvas');
+            const ctx = canvas.getContext('2d');
+            let width, height;
+            let tick = 0;
+            let scrollIntensity = 0;
+
+            // NEW: Wave config updated for the blue/purple/gold theme
+            const waves = [{
+                frequency: 0.02,
+                amplitude: 25,
+                speed: 0.05,
+                color: 'rgba(255, 215, 0, 0.7)' // Gold
+            }, {
+                frequency: 0.03,
+                amplitude: 35,
+                speed: 0.06,
+                color: 'rgba(191, 127, 255, 0.4)' // Light Purple
+            }, {
+                frequency: 0.015,
+                amplitude: 45,
+                speed: 0.04,
+                color: 'rgba(0, 191, 255, 0.5)' // Deep Sky Blue
+            }];
+
+            function resizeCanvas() {
+                width = canvas.parentElement.offsetWidth;
+                height = canvas.parentElement.offsetHeight * 0.5;
+                canvas.width = width;
+                canvas.height = height;
+            }
+
+            function animate() {
+                ctx.clearRect(0, 0, width, height);
+                waves.forEach(wave => {
+                    ctx.beginPath();
+                    ctx.moveTo(0, height);
+                    for (let x = 0; x < width; x++) {
+                        const y = Math.sin(x * wave.frequency + tick * wave.speed) * (wave.amplitude + scrollIntensity) + height / 2;
+                        ctx.lineTo(x, y);
+                    }
+                    ctx.lineTo(width, height);
+                    ctx.closePath();
+                    ctx.fillStyle = wave.color;
+                    ctx.fill();
+                });
+                tick++;
+                requestAnimationFrame(animate);
+            }
+            
+            window.addEventListener('scroll', () => {
+                scrollIntensity = Math.min(window.scrollY / 15, 30);
+            });
+
+            resizeCanvas();
+            animate();
+            window.addEventListener('resize', resizeCanvas);
+
+
+            // --- Contact Form Logic ---
+            const contactForm = document.getElementById('contact-form');
+            const formStatus = document.getElementById('form-status');
+
+            contactForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                formStatus.textContent = 'Sending...';
+                setTimeout(() => {
+                    formStatus.textContent = 'Thank you! We\'ll be in touch soon.';
+                    contactForm.reset();
+                    setTimeout(() => formStatus.textContent = '', 5000);
+                }, 1000);
+            });
+            
+            // --- Sound Button Logic ---
+            const soundButton = document.getElementById('sound-toggle');
+            const sound = document.getElementById('interaction-sound');
+            const iconMuted = document.getElementById('icon-muted');
+            const iconUnmuted = document.getElementById('icon-unmuted');
+            let isMuted = true;
+            
+            sound.volume = 0.4;
+
+            soundButton.addEventListener('click', () => {
+                isMuted = !isMuted;
+                iconMuted.style.display = isMuted ? 'block' : 'none';
+                iconUnmuted.style.display = isMuted ? 'none' : 'block';
+                if (!isMuted) playSound();
+            });
+            
+            document.querySelectorAll('a, button').forEach(element => {
+                element.addEventListener('click', () => {
+                     if (!isMuted) playSound();
+                });
+            });
+            
+            function playSound() {
+                sound.currentTime = 0;
+                sound.play().catch(e => console.error("Sound play failed:", e));
+            }
+
+            // --- Lazy Loading for GIFs ---
+            const lazyImages = document.querySelectorAll('.lazyload');
+            const lazyLoad = (target) => {
+                const io = new IntersectionObserver((entries, observer) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            const img = entry.target;
+                            img.src = img.dataset.src;
+                            img.classList.remove('lazyload');
+                            observer.disconnect();
+                        }
+                    });
+                });
+                io.observe(target);
+            };
+            lazyImages.forEach(lazyLoad);
+
+        });
+    </script>
+</body>
+</html>
